@@ -52,4 +52,24 @@
       }
     }, { threshold: 0.3 }).observe(map);
   }
+
+  // 3D-наклон карточек и курсор-спутник — только мышь и без «уменьшить движение»
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".card").forEach(c => {
+      c.classList.add("tilt");
+      c.addEventListener("pointermove", e => {
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        c.style.transition = "transform .1s"; c.style.transform = `perspective(900px) rotateX(${-y * 8}deg) rotateY(${x * 10}deg) translateY(-6px)`;
+      });
+      c.addEventListener("pointerleave", () => { c.style.transition = ""; c.style.transform = ""; });
+    });
+    const cur = document.querySelector(".cursor");
+    if (cur) {
+      let mx = 0, my = 0, cx = 0, cy = 0, run = false;
+      const loop = () => { cx += (mx - cx) * .2; cy += (my - cy) * .2; cur.style.transform = `translate(${cx}px,${cy}px)`; if (Math.abs(mx - cx) + Math.abs(my - cy) > .3) requestAnimationFrame(loop); else run = false; };
+      addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; cur.classList.add("on"); if (!run) { run = true; requestAnimationFrame(loop); } }, { passive: true });
+      document.addEventListener("pointerover", e => cur.classList.toggle("big", !!e.target.closest("a, button, summary, input, select")));
+      document.addEventListener("pointerleave", () => cur.classList.remove("on"));
+    }
+  }
 })();

@@ -245,3 +245,32 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .fab{transform:none;opacity:1}
 }
 .photo img.pos-r{object-position:78% center}
+
+/* ---------- v3: анимации из подборки (motionkit) ---------- */
+.site-footer a,.crumbs a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .35s var(--ease),color .25s}
+.site-footer a:hover,.crumbs a:hover{background-size:100% 1.5px;text-decoration:none}
+.prose a{transition:color .25s,text-decoration-color .25s;text-decoration-color:rgba(126,90,28,.4)}
+.prose a:hover{text-decoration-color:var(--gold)}
+.box{position:relative;isolation:isolate}
+.box::before,.box::after{content:"";position:absolute;border-radius:inherit;pointer-events:none;border:1.5px solid transparent;width:0;height:0;transition:width .3s var(--ease),height .3s var(--ease) .3s}
+.box::before{top:0;left:0}.box::after{bottom:0;right:0}
+.box:hover::before{width:100%;height:100%;border-top-color:var(--gold);border-right-color:var(--gold)}
+.box:hover::after{width:100%;height:100%;border-bottom-color:var(--gold);border-left-color:var(--gold)}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid var(--gold);pointer-events:none;z-index:90;opacity:0;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s,opacity .3s}
+.cursor.on{opacity:.9}
+.cursor.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(199,146,62,.14)}
+@media (pointer:coarse){.cursor{display:none}}
+@keyframes blurIn{from{filter:blur(10px);opacity:0;transform:translateY(16px)}to{filter:none;opacity:1;transform:none}}
+@keyframes fillY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes heroPar{to{transform:translateY(18%) scale(1.05)}}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .section-head .lead,.big-quote{animation:blurIn linear both;animation-timeline:view();animation-range:entry 10% entry 70%}
+    .cards .card:nth-child(3n+2),.grid3 .box:nth-child(3n+2){animation-range:entry 8% entry 58%}
+    .cards .card:nth-child(3n+3),.grid3 .box:nth-child(3n+3){animation-range:entry 16% entry 66%}
+    .timeline li::before{transform-origin:top;animation:fillY linear both;animation-timeline:view();animation-range:entry 60% cover 60%}
+    .page-hero .bg picture{display:block;height:100%;animation:heroPar linear both;animation-timeline:scroll(root);animation-range:0 600px}
+  }
+}
+@media (prefers-reduced-motion:reduce){.cursor{display:none}}
