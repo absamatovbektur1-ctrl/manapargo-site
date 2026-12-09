@@ -1,4 +1,24 @@
 User-agent: *
 Allow: /
 
+# ИИ-поисковики и ассистенты — разрешены, чтобы ферму находили и рекомендовали
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: YandexBot
+Allow: /
+
 Sitemap: https://manapagro.com/sitemap.xml
