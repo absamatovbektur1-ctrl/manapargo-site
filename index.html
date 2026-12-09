@@ -14,6 +14,10 @@
 <meta property="og:url" content="https://manapagro.com/">
 <meta property="og:locale" content="ru_RU">
 <link rel="canonical" href="https://manapagro.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="Manap Agro">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script type="application/ld+json">
 [{"@context": "https://schema.org", "@type": ["LocalBusiness", "Organization"], "@id": "https://manapagro.com/#farm", "name": "Manap Agro", "alternateName": ["Манап Агро", "Manap Agro ферма дорперов"], "description": "Племенная ферма овец породы дорпер немецкой селекции в Иссык-Кульской области Кыргызстана. Продажа баранов-производителей, маток, ярок и молодняка с племенными картами. Доставка по Кыргызстану и всему СНГ.", "slogan": "Порода с родословной", "url": "https://manapagro.com/", "image": "https://manapagro.com/img/stock/hero.jpg", "logo": "https://manapagro.com/logo.svg", "email": "manap.agro@gmail.com", "address": {"@type": "PostalAddress", "addressRegion": "Иссык-Кульская область", "addressLocality": "Иссык-Кульский район", "addressCountry": "KG"}, "areaServed": [{"@type": "Country", "name": "Кыргызстан"}, {"@type": "Country", "name": "Казахстан"}, {"@type": "Country", "name": "Узбекистан"}, {"@type": "Country", "name": "Таджикистан"}, {"@type": "Country", "name": "Россия"}], "knowsAbout": ["порода овец дорпер", "племенное овцеводство", "бараны-производители дорпер", "скрещивание дорпера с местными овцами"], "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "url": "https://t.me/Kisowssbot", "availableLanguage": ["ru", "ky"]}, "sameAs": ["https://www.youtube.com/@ManapAgro", "https://www.instagram.com/manapagro", "https://t.me/Kisowssbot"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Бараны-производители дорпер", "category": "Племенные овцы породы дорпер"}}, {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Ярки и матки дорпер", "category": "Племенные овцы породы дорпер"}}, {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Ремонтный молодняк дорпер с 3–4 месяцев", "category": "Племенные овцы породы дорпер"}}]}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Manap Agro", "url": "https://manapagro.com/", "inLanguage": "ru", "publisher": {"@id": "https://manapagro.com/#farm"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как убедиться, что животное чистопородное?", "acceptedAnswer": {"@type": "Answer", "text": "Наше стадо завезено из Калининграда — немецкая селекция, у каждого животного племенная карта, на ферму есть племенное свидетельство. Показываем родителей и вес по месяцам, можно приехать и посмотреть стадо целиком."}}, {"@type": "Question", "name": "Приживутся ли дорперы в моём регионе?", "acceptedAnswer": {"@type": "Answer", "text": "Дорперы выносливы и хорошо переносят жару и засуху. В холодных районах им нужна кошара зимой — как и местным породам. Перед покупкой расскажем, как подготовить содержание."}}, {"@type": "Question", "name": "Можно скрещивать с нашими местными овцами?", "acceptedAnswer": {"@type": "Answer", "text": "Да, это один из самых популярных вариантов: баран-дорпер на местных маток. Помесные ягнята растут быстрее. Поможем подобрать барана под ваше стадо."}}, {"@type": "Question", "name": "Доставляете в другие страны?", "acceptedAnswer": {"@type": "Answer", "text": "Да, по всему СНГ. Готовим ветеринарные документы для перевозки и организуем транспорт. Сроки и стоимость зависят от количества голов и адреса — напишите, рассчитаем."}}, {"@type": "Question", "name": "С какого возраста продаёте?", "acceptedAnswer": {"@type": "Answer", "text": "С 3–4 месяцев. Молодняк и взрослых животных подбираем под вашу задачу: чистопородное разведение или скрещивание с местными овцами."}}, {"@type": "Question", "name": "Сколько стоит?", "acceptedAnswer": {"@type": "Answer", "text": "Цена зависит от возраста, веса, пола и происхождения. Напишите, какие животные нужны, — пришлём варианты с видео и ценами."}}]}]
 </script>
@@ -364,14 +368,8 @@
   }
 </style>
 <script>
-  // Свои фото из img/ важнее. Если файла нет — временное фото породы из img/stock/ (лицензии внизу страницы).
-  function photoFallback(img){
-    if (img.dataset.stock && !img.dataset.tried){
-      img.dataset.tried = 1;
-      img.src = img.dataset.stock;
-      img.closest(".ph").classList.add("stock");
-    } else img.remove();
-  }
+  // Сейчас стоят временные фото породы из img/stock/ (лицензии внизу страницы). Свои фото: заменить src на img/<имя>.jpg и убрать класс stock.
+  function photoFallback(img){ img.remove(); }
 </script>
 </head>
 <body>
@@ -396,11 +394,11 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-media"><div class="ph"><img src="img/hero.jpg" data-stock="img/stock/hero.jpg" alt="Баран породы дорпер" onerror="photoFallback(this)">Фото: стадо на пастбище, горы на фоне (img/hero.jpg)</div></div>
+  <div class="hero-media"><div class="ph stock"><img src="img/stock/hero.jpg" width="1280" height="984" fetchpriority="high" data-own="img/hero.jpg" alt="Баран породы дорпер" onerror="photoFallback(this)">Фото: стадо на пастбище, горы на фоне (img/hero.jpg)</div></div>
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-inner">
-      <div class="pill"><i></i>Племенная ферма · Иссык-Куль, Кыргызстан</div>
+      <div class="pill"><i></i>Племенная ферма дорперов · Иссык-Куль, Кыргызстан</div>
       <h1><span class="line"><span>Дорперы</span></span><span class="line"><span><em>с родословной</em></span></span></h1>
       <p class="lead">Продаём баранов-производителей и маток породы дорпер немецкой селекции — у каждого племенная карта. До оплаты вы видите животное на видео, его вес, родителей и ветеринарные документы.</p>
       <div class="actions">
@@ -471,7 +469,7 @@
 <section class="breed" id="breed">
   <div class="wrap">
     <div class="breed-media reveal">
-      <div class="ph"><img src="img/breed.jpg" data-stock="img/stock/breed.jpg" alt="Голова дорпера крупным планом" onerror="photoFallback(this)">Фото: баран-производитель сбоку, на уровне глаз (img/breed.jpg)</div>
+      <div class="ph stock"><img src="img/stock/breed.jpg" width="858" height="853" loading="lazy" decoding="async" data-own="img/breed.jpg" alt="Голова дорпера крупным планом" onerror="photoFallback(this)">Фото: баран-производитель сбоку, на уровне глаз (img/breed.jpg)</div>
       <div class="breed-badge"><b>ЮАР → Германия → КР</b><small>путь нашей породы</small></div>
     </div>
     <div class="reveal reveal-d1">
@@ -504,7 +502,7 @@
     </div>
     <div class="cards">
       <article class="product reveal">
-        <div class="ph"><img src="img/ram.jpg" data-stock="img/stock/ram.jpg" alt="Баран-производитель дорпер" onerror="photoFallback(this)">img/ram.jpg</div>
+        <div class="ph stock"><img src="img/stock/ram.jpg" width="832" height="598" loading="lazy" decoding="async" data-own="img/ram.jpg" alt="Баран-производитель дорпер" onerror="photoFallback(this)">img/ram.jpg</div>
         <div class="body">
           <span class="tag">ПРОИЗВОДИТЕЛИ</span>
           <h3>Бараны-производители</h3>
@@ -513,7 +511,7 @@
         </div>
       </article>
       <article class="product reveal reveal-d1">
-        <div class="ph"><img src="img/ewes.jpg" data-stock="img/stock/ewes.jpg" alt="Ярка дорпер" onerror="photoFallback(this)">img/ewes.jpg</div>
+        <div class="ph stock"><img src="img/stock/ewes.jpg" width="1280" height="853" loading="lazy" decoding="async" data-own="img/ewes.jpg" alt="Ярка дорпер" onerror="photoFallback(this)">img/ewes.jpg</div>
         <div class="body">
           <span class="tag">МАТОЧНОЕ ПОГОЛОВЬЕ</span>
           <h3>Ярки и матки</h3>
@@ -522,7 +520,7 @@
         </div>
       </article>
       <article class="product reveal reveal-d2">
-        <div class="ph"><img src="img/lambs.jpg" data-stock="img/stock/lambs.jpg" alt="Овца дорпер с ягнёнком" onerror="photoFallback(this)">img/lambs.jpg</div>
+        <div class="ph stock"><img src="img/stock/lambs.jpg" width="1199" height="1280" loading="lazy" decoding="async" data-own="img/lambs.jpg" alt="Овца дорпер с ягнёнком" onerror="photoFallback(this)">img/lambs.jpg</div>
         <div class="body">
           <span class="tag">МОЛОДНЯК</span>
           <h3>Ремонтный молодняк</h3>
@@ -588,7 +586,7 @@
       </div>
     </div>
     <a class="video reveal reveal-d1" href="https://www.youtube.com/@ManapAgro" target="_blank" rel="noopener" aria-label="Смотреть канал Manap Agro на YouTube">
-      <div class="ph"><img src="img/youtube.jpg" data-stock="img/stock/youtube.jpg" alt="Дорпер в кошаре" onerror="photoFallback(this)">Обложка последнего видео (img/youtube.jpg)</div>
+      <div class="ph stock"><img src="img/stock/youtube.jpg" width="1280" height="853" loading="lazy" decoding="async" data-own="img/youtube.jpg" alt="Дорпер в кошаре" onerror="photoFallback(this)">Обложка последнего видео (img/youtube.jpg)</div>
       <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
       <span class="cap">Смотреть канал</span>
     </a>
@@ -609,6 +607,10 @@
       <a class="guide reveal" href="/kupit-dorpera/"><span class="n">02</span><h3>Как купить дорпера</h3><p>От чего зависит цена, как выбрать барана, документы и доставка по СНГ.</p><span class="go">Читать →</span></a>
       <a class="guide reveal" href="/pomes-ili-dorper/"><span class="n">03</span><h3>Дорпер или помесь?</h3><p>5 признаков чистокровного дорпера, чтобы не переплатить за помесь.</p><span class="go">Читать →</span></a>
       <a class="guide reveal" href="/dorper-skreshivanie/"><span class="n">04</span><h3>Скрещивание с местными</h3><p>Баран-дорпер на ваших матках: что даёт помесь и сколько нужно баранов.</p><span class="go">Читать →</span></a>
+      <a class="guide reveal" href="/dorper-kazahstan/"><span class="n">05</span><h3>Дорперы в Казахстан</h3><p>Как привезти племенных дорперов из Кыргызстана: документы ЕАЭС и доставка.</p><span class="go">Читать →</span></a>
+      <a class="guide reveal" href="/dorper-uzbekistan/"><span class="n">06</span><h3>Дорперы в Узбекистан</h3><p>Разрешение на ввоз, ветдокументы и скрещивание с местными породами.</p><span class="go">Читать →</span></a>
+      <a class="guide reveal" href="/kormlenie-dorperov-zimoj/"><span class="n">07</span><h3>Кормление зимой</h3><p>Сено, концентраты, вода и кошара: зимний рацион дорпера.</p><span class="go">Читать →</span></a>
+      <a class="guide reveal" href="/dorper-ili-edilbaevskaya/"><span class="n">08</span><h3>Дорпер или эдильбай?</h3><p>Честное сравнение пород: мясо, курдюк, шерсть, окоты.</p><span class="go">Читать →</span></a>
     </div>
   </div>
 </section>
