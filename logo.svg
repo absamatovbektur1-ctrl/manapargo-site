@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 64" role="img" aria-label="Manap Agro">
+  <g fill="#16140F">
+    <rect x="22" y="40" width="4" height="12" rx="1.5"/>
+    <rect x="30" y="41" width="4" height="11" rx="1.5"/>
+    <rect x="40" y="41" width="4" height="11" rx="1.5"/>
+    <rect x="47" y="40" width="4" height="12" rx="1.5"/>
+  </g>
+  <rect x="18" y="22" width="37" height="22" rx="11" fill="#F5F1E8" stroke="#16140F" stroke-width="2.5"/>
+  <path d="M9 22c0-5 4-9 9-9s8 4 8 9v6c0 4-3 7-7 7h-3c-4 0-7-3-7-7z" fill="#16140F"/>
+  <path d="M10 17c-3-1-5 1-5 3 2 1 4 1 6 0zM24 16c3-2 6 0 6 2-2 1-4 1-6 0z" fill="#16140F"/>
+  <circle cx="13.5" cy="22" r="1.4" fill="#F5F1E8"/>
+  <text x="70" y="42" font-family="Unbounded, 'Arial Black', sans-serif" font-size="28" letter-spacing="1"><tspan font-weight="700" fill="#16140F">MANAP</tspan><tspan font-weight="400" fill="#C7923E" dx="12">AGRO</tspan></text>
+</svg>
