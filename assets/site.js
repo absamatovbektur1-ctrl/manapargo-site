@@ -17,14 +17,14 @@
   }
 
   // Полоса прогресса (если браузер не умеет scroll-timeline) и кнопка Telegram после первого экрана
-  const prog = document.querySelector(".progress"), fab = document.querySelector(".fab");
+  const prog = document.querySelector(".progress"), fabs = document.querySelectorAll(".fab");
   const cssTimeline = CSS.supports && CSS.supports("animation-timeline: scroll()");
   let ticking = false;
   const onScroll = () => {
     ticking = false;
     const h = document.documentElement.scrollHeight - innerHeight;
     if (prog && !cssTimeline) prog.style.setProperty("--p", h > 0 ? (scrollY / h).toFixed(4) : 0);
-    if (fab) fab.classList.toggle("show", scrollY > innerHeight * 0.6);
+    fabs.forEach(f => f.classList.toggle("show", scrollY > innerHeight * 0.6));
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();

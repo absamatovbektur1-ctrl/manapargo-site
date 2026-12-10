@@ -46,9 +46,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .logo:hover img{transform:rotate(-8deg) scale(1.06)}
 .logo span{color:var(--gold);font-weight:400}
 .site-nav{display:flex;align-items:center;gap:4px}
-.site-nav .nav-link{color:var(--wool);text-decoration:none;font-weight:600;font-size:15px;padding:10px 13px;border-radius:999px;transition:background .25s,color .25s}
+.site-nav .nav-link{white-space:nowrap;color:var(--wool);text-decoration:none;font-weight:600;font-size:15px;padding:10px 13px;border-radius:999px;transition:background .25s,color .25s}
 .site-nav .nav-link:hover,.site-nav .nav-link[aria-current]{background:rgba(245,241,232,.1);color:var(--gold-hi)}
-.nav-cta{padding:12px 20px;font-size:14px;margin-left:8px}
+.nav-cta{padding:12px 20px;font-size:14px;margin-left:8px;white-space:nowrap}
 .burger{display:none;width:46px;height:46px;border-radius:50%;border:0;background:rgba(245,241,232,.08);cursor:pointer;position:relative}
 .burger span{position:absolute;left:14px;right:14px;height:2px;background:var(--wool);border-radius:2px;transition:transform .35s var(--ease),opacity .2s}
 .burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:27px}
@@ -274,3 +274,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   }
 }
 @media (prefers-reduced-motion:reduce){.cursor{display:none}}
+
+/* ---------- телефон и WhatsApp ---------- */
+.fab-wa{background:#25D366;bottom:calc(92px + env(safe-area-inset-bottom,0px));box-shadow:0 14px 30px -10px rgba(37,211,102,.7)}
+.btn-wa{background:#25D366;color:#0b2e17;box-shadow:0 10px 30px -12px rgba(37,211,102,.7)}
+.btn-wa:hover{background:#3ee07c;transform:translateY(-2px)}
+.btn-wa svg{width:20px;height:20px}
+.btn-wa:hover svg{transform:none}
+.nav-phone{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.nav-phone svg{width:16px;height:16px;color:var(--gold-hi)}
+@media(min-width:961px) and (max-width:1520px){.nav-phone span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
