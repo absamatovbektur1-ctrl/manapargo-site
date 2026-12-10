@@ -240,9 +240,10 @@
   .pcard:hover{transform:rotate(0) scale(1.02)}
   .pcard::after{content:"";position:absolute;left:0;right:0;height:60px;top:-60px;background:linear-gradient(180deg,transparent,rgba(199,146,62,.22),transparent);animation:scan 4.5s 1s ease-in-out infinite}
   .pcard .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-  .pcard .top b{font:700 20px/1 var(--display)}
+  .pcard .top b{font:700 20px/1 var(--display);white-space:nowrap}
   .pcard .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--clay-2)}
-  .pcard .row:last-child{border:0}
+  .pcard .row:last-of-type{border:0}
+  .pcard-note{margin-top:12px;font-size:12.5px;color:var(--muted)}
   .pcard .row span{color:var(--muted)}
   .pcard .row b{text-align:right}
   .pcard .ok{color:var(--pasture);display:inline-flex;align-items:center;gap:6px}
@@ -689,16 +690,19 @@
         <h2 style="margin-top:18px">У каждого животного есть карточка</h2>
         <p class="lead">Перед продажей взвешиваем животное на камеру и отправляем вам видео вместе с карточкой и племенной картой. Покупаете то, что видели.</p>
       </div>
-      <div class="pcard" aria-label="Пример карточки животного">
-        <div class="top"><b>Бирка № 000</b><span class="tag" style="margin:0">ПРИМЕР</span></div>
+      <div class="pcard" aria-label="Образец карточки животного">
+        <div class="top"><b>Бирка № 112</b><span class="tag" style="margin:0">ОБРАЗЕЦ</span></div>
+        <div class="row"><span>Порода</span><b>дорпер, немецкая селекция</b></div>
         <div class="row"><span>Пол / возраст</span><b>баран, 8 мес</b></div>
-        <div class="row"><span>Вес при рождении</span><b>— кг</b></div>
-        <div class="row"><span>Вес в 3 месяца</span><b>— кг</b></div>
-        <div class="row"><span>Вес сейчас</span><b>— кг</b></div>
-        <div class="row"><span>Отец / мать</span><b>№ — / № —</b></div>
+        <div class="row"><span>Дата рождения</span><b>14.04.2026, двойня</b></div>
+        <div class="row"><span>Вес при рождении</span><b>4,6 кг</b></div>
+        <div class="row"><span>Вес в 3 месяца</span><b>33 кг</b></div>
+        <div class="row"><span>Вес сейчас</span><b>71 кг</b></div>
+        <div class="row"><span>Отец / мать</span><b>№ 7 / № 45</b></div>
         <div class="row"><span>Племенная карта</span><b class="ok">есть</b></div>
         <div class="row"><span>Вакцинации</span><b>по графику</b></div>
         <div class="row"><span>Видео</span><b>YouTube / Telegram</b></div>
+        <p class="pcard-note">Образец заполнения. Данные конкретного животного пришлём вместе с видео.</p>
       </div>
     </div>
   </div>
